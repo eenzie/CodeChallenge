@@ -22,12 +22,6 @@ public class AccountController {
         return new AccountDto(account.getId(), account.getName(), account.getBalance());
     }
 
-//    @PostMapping
-//    //Exposes domain entity to client. Should be mapped to AccountDto.
-//    public Account createAccount(@RequestBody Account account) {
-//        return accountService.createAccount(account.getName(), account.getBalance());
-//    }
-
     @GetMapping("/{id}")
     public Account getAccount(@PathVariable Long id) {
         //TODO: Authentication implementation to ensure user is account owner
@@ -49,5 +43,4 @@ public class AccountController {
         //Currently returns accounts regardless of authentication
         accountService.transfer(transferDto.getFromId(), transferDto.getToId(), transferDto.getAmount());
     }
-
 }
